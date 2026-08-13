@@ -1,38 +1,176 @@
-# Hour Meet
-## A project made with the help of nextjs.
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# HMeet
 
-## Getting Started
+HMeet is a modern video conferencing web app built with Next.js, Clerk, and Stream Video. It allows users to sign in, create instant or scheduled meetings, join meetings with a link, and review previous or upcoming calls in a polished dashboard experience.
 
-First, run the development server:
+## Overview
+
+This project combines:
+
+- Next.js App Router for the UI and routing
+- Clerk for authentication and route protection
+- Stream Video SDK for real-time meeting creation and call management
+- Tailwind CSS for styling
+- TypeScript for type safety
+
+## Features
+
+- Secure sign in and sign up with Clerk
+- Instant meeting creation
+- Scheduled meeting setup with date/time selection
+- Join meeting by link
+- Personal meeting room flow
+- Upcoming, previous, and recording views
+- Protected route middleware for authenticated access only
+- Responsive UI for desktop and mobile layouts
+
+## Tech Stack
+
+- Next.js 14
+- React 18
+- TypeScript
+- Tailwind CSS
+- Clerk Auth
+- Stream Video SDK
+- Radix UI utilities
+
+## Project Structure
+
+```text
+.
+├── public/
+│   ├── icons/
+│   └── images/
+├── src/
+│   ├── actions/
+│   │   └── stream.actions.ts
+│   ├── app/
+│   │   ├── (auth)/
+│   │   ├── (root)/
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   ├── components/
+│   ├── constant/
+│   ├── hooks/
+│   ├── lib/
+│   ├── middleware.ts
+│   ├── providers/
+│   │   └── StreamClientProvider.tsx
+│   └── ...
+├── components.json
+├── next.config.mjs
+├── package.json
+├── postcss.config.mjs
+├── tailwind.config.ts
+├── tsconfig.json
+├── README.md
+└── bun.lockb
+```
+
+## Prerequisites
+
+Before running the app, make sure you have:
+
+- Node.js 18+
+- npm, pnpm, yarn, or bun
+- A Clerk project with API keys
+- A Stream.io project with API keys
+
+## Environment Variables
+
+Create a `.env.local` file in the project root with the following values:
+
+```env
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
+CLERK_SECRET_KEY=your_clerk_secret_key
+NEXT_PUBLIC_STREAM_API_KEY=your_stream_api_key
+STREAM_SECRET_KEY=your_stream_secret_key
+NEXT_PUBLIC_BASE_URL=http://localhost:3000
+```
+
+You can find these values in your:
+
+- Clerk dashboard: API Keys
+- Stream dashboard: API Keys / credentials
+
+## Installation
+
+```bash
+npm install
+```
+
+Or with another package manager:
+
+```bash
+pnpm install
+# or
+yarn install
+# or
+bun install
+```
+
+## Running the App
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Production Build
 
-## Learn More
+```bash
+npm run build
+npm run start
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Linting
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run lint
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+## Authentication and Authorization
 
-## Deploy on Vercel
+The app uses Clerk middleware to protect routes such as:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `/`
+- `/upcoming`
+- `/previous`
+- `/recordings`
+- `/personal-room`
+- `/meeting/*`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Users must be signed in before they can access meeting-related pages.
+
+## Meeting Flow
+
+The app allows users to:
+
+1. Sign in or sign up
+2. Create a new instant meeting or schedule one
+3. Join a meeting using an invite link
+4. Use a personal room if needed
+5. Review call history and recordings from their dashboard
+
+## Notes
+
+- The app expects `NEXT_PUBLIC_BASE_URL` to match the live app URL so meeting links resolve correctly.
+- Stream token generation is handled in `src/actions/stream.actions.ts`.
+- The Stream client is initialized in `src/providers/StreamClientProvider.tsx`.
+
+## License
+
+This project is for personal and learning use unless a specific license is added by the repository owner.
+
+## Useful References
+
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Clerk Documentation](https://clerk.com/docs)
+- [Stream Video Documentation](https://getstream.io/video/docs/)
